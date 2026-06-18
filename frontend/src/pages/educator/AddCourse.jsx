@@ -161,52 +161,60 @@ const AddCourse = () => {
       <div className="h-screen overflow-scroll flex flex-col items-start justify-between md:p-8 md:pb-0 p-4 pt-8 pb-0">
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-4 max-w-md w-full text-gray-500"
+          className="flex flex-col gap-4 max-w-md w-full text-gray-600"
         >
           {/* Course Title */}
           <div className="flex flex-col gap-1">
-            <p>Course Title</p>
+            <p className="text-sm font-medium text-gray-700">Course Title</p>
             <input
               onChange={(e) => setCourseTitle(e.target.value)}
               value={courseTitle}
               type="text"
               placeholder="Type here"
-              className="outline-none md:py-2.5 py-2 px-3 rounded border border-gray-500"
+              className="outline-none md:py-2.5 py-2 px-3 rounded-lg border border-gray-200 
+                         bg-white text-gray-800 
+                         placeholder-gray-400 
+                         focus:border-primary-500 transition-colors"
               required
             />
           </div>
 
           {/* Course Description */}
           <div className="flex flex-col gap-1">
-            <p>Course Description</p>
+            <p className="text-sm font-medium text-gray-700">Course Description</p>
             <div ref={editorRef}></div>
           </div>
 
           {/* Price & Thumbnail */}
-          <div className="flex items-center justify-between flex-wrap">
+          <div className="flex items-center justify-between flex-wrap gap-4">
             <div className="flex flex-col gap-1">
-              <p>Course Price</p>
+              <p className="text-sm font-medium text-gray-700">Course Price</p>
               <input
                 onChange={(e) => setCoursePrice(e.target.value)}
                 value={coursePrice}
                 type="number"
                 placeholder="0"
-                className="outline-none md:py-2.5 py-2 w-28 px-3 rounded border border-gray-500"
+                className="outline-none md:py-2.5 py-2 w-28 px-3 rounded-lg border border-gray-200 
+                           bg-white text-gray-800 
+                           placeholder-gray-400 
+                           focus:border-primary-500 transition-colors"
                 required
               />
             </div>
 
             <div className="flex md:flex-row flex-col items-center gap-3">
-              <p>Course Thumbnail</p>
+              <p className="text-sm font-medium text-gray-700">Course Thumbnail</p>
               <label
                 htmlFor="thumbnailImage"
-                className="flex items-center gap-3"
+                className="flex items-center gap-3 cursor-pointer"
               >
-                <img
-                  src={assets.file_upload_icon}
-                  alt=""
-                  className="p-3 bg-blue-500 rounded"
-                />
+                <div className="p-3 bg-primary-600 hover:bg-primary-700 rounded-lg transition-colors">
+                  <img
+                    src={assets.file_upload_icon}
+                    alt=""
+                    className="w-5 h-5 invert"
+                  />
+                </div>
                 <input
                   type="file"
                   id="thumbnailImage"
@@ -214,18 +222,20 @@ const AddCourse = () => {
                   accept="image/*"
                   hidden
                 />
-                <img
-                  className="max-h-10"
-                  src={image ? URL.createObjectURL(image) : ""}
-                  alt=""
-                />
+                {image && (
+                  <img
+                    className="max-h-10 rounded-lg"
+                    src={URL.createObjectURL(image)}
+                    alt="thumbnail preview"
+                  />
+                )}
               </label>
             </div>
           </div>
 
           {/* Discount */}
           <div className="flex flex-col gap-1">
-            <p>Discount %</p>
+            <p className="text-sm font-medium text-gray-700">Discount %</p>
             <input
               onChange={(e) => setDiscount(e.target.value)}
               value={discount}
@@ -233,7 +243,10 @@ const AddCourse = () => {
               placeholder="0"
               min={0}
               max={100}
-              className="outline-none md:py-2.5 py-2 w-28 px-3 rounded border border-gray-500"
+              className="outline-none md:py-2.5 py-2 w-28 px-3 rounded-lg border border-gray-200 
+                         bg-white text-gray-800 
+                         placeholder-gray-400 
+                         focus:border-primary-500 transition-colors"
               required
             />
           </div>
@@ -243,9 +256,9 @@ const AddCourse = () => {
             {chapters.map((chapter, chapterIndex) => (
               <div
                 key={chapter.chapterId}
-                className="bg-white border rounded-lg mb-4"
+                className="bg-white border border-gray-200 rounded-xl mb-4 overflow-hidden"
               >
-                <div className="flex justify-between items-center p-4 border-b">
+                <div className="flex justify-between items-center p-4 border-b border-gray-100">
                   <div className="flex items-center">
                     <img
                       onClick={() => handleChapter("toggle", chapter.chapterId)}
@@ -256,34 +269,35 @@ const AddCourse = () => {
                         chapter.collapsed && "-rotate-90"
                       }`}
                     />
-                    <span className="font-semibold">
+                    <span className="font-semibold text-gray-800">
                       {chapterIndex + 1}. {chapter.chapterTitle}
                     </span>
                   </div>
-                  <span className="text-gray-500">
+                  <span className="text-gray-500 text-sm">
                     {chapter.chapterContent.length} Lectures
                   </span>
                   <img
                     onClick={() => handleChapter("remove", chapter.chapterId)}
                     src={assets.cross_icon}
                     alt="cursor-pointer"
+                    className="cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
                   />
                 </div>
                 {!chapter.collapsed && (
-                  <div className="p-4">
+                  <div className="p-4 space-y-2">
                     {chapter.chapterContent.map((lecture, lectureIndex) => (
                       <div
                         key={lecture.lectureId}
-                        className="flex justify-between items-center mb-2"
+                        className="flex justify-between items-center text-sm"
                       >
-                        <span>
+                        <span className="text-gray-700">
                           {lectureIndex + 1}. {lecture.lectureTitle} -{" "}
                           {lecture.lectureDuration} mins -{" "}
                           <a
                             href={lecture.lectureUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-blue-500"
+                            className="text-primary-500 hover:text-primary-400"
                           >
                             Link
                           </a>{" "}
@@ -292,7 +306,7 @@ const AddCourse = () => {
                         <img
                           src={assets.cross_icon}
                           alt=""
-                          className="cursor-pointer"
+                          className="cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
                           onClick={() =>
                             handleLecture(
                               "remove",
@@ -304,7 +318,9 @@ const AddCourse = () => {
                       </div>
                     ))}
                     <div
-                      className="inline-flex bg-gray-100 p-2 rounded cursor-pointer mt-2"
+                      className="inline-flex items-center gap-1 bg-gray-100 text-gray-700 
+                                 px-3 py-2 rounded-lg cursor-pointer text-sm font-medium 
+                                 hover:bg-gray-200 transition-colors mt-2"
                       onClick={() => handleLecture("add", chapter.chapterId)}
                     >
                       + Add Lecture
@@ -316,7 +332,9 @@ const AddCourse = () => {
           </div>
 
           <div
-            className="flex justify-center items-center bg-blue-100 p-2 rounded-lg cursor-pointer"
+            className="flex justify-center items-center bg-primary-50 text-primary-700
+                       border border-primary-200 p-2.5 rounded-xl cursor-pointer 
+                       hover:bg-primary-100 transition-colors font-medium text-sm"
             onClick={() => handleChapter("add")}
           >
             + Add Chapter
@@ -324,15 +342,18 @@ const AddCourse = () => {
 
           {/* Popup for adding lecture */}
           {showPopup && (
-            <div className="fixed inset-0 flex items-center justify-center bg-black/10 backdrop-blur-sm">
-              <div className="bg-white text-gray-700 p-4 rounded relative w-full max-w-80">
-                <h2 className="text-lg font-semibold mb-4">Add Lecture</h2>
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+              <div className="bg-white text-gray-700 p-5 rounded-2xl 
+                              relative w-full max-w-80 border border-gray-200 shadow-2xl">
+                <h2 className="text-lg font-semibold mb-4 text-gray-800">Add Lecture</h2>
 
-                <div className="mb-2">
-                  <p>Lecture Title</p>
+                <div className="mb-3">
+                  <p className="text-sm font-medium mb-1">Lecture Title</p>
                   <input
                     type="text"
-                    className="mt-1 block w-full border rounded py-1 px-2"
+                    className="block w-full border border-gray-200 rounded-lg py-2 px-3 
+                               bg-white text-gray-800 outline-none 
+                               focus:border-primary-500 transition-colors"
                     value={lectureDetails.lectureTitle}
                     onChange={(e) =>
                       setLectureDetails({
@@ -343,11 +364,13 @@ const AddCourse = () => {
                   />
                 </div>
 
-                <div className="mb-2">
-                  <p>Duration (minutes)</p>
+                <div className="mb-3">
+                  <p className="text-sm font-medium mb-1">Duration (minutes)</p>
                   <input
                     type="number"
-                    className="mt-1 block w-full border rounded py-1 px-2"
+                    className="block w-full border border-gray-200 rounded-lg py-2 px-3 
+                               bg-white text-gray-800 outline-none 
+                               focus:border-primary-500 transition-colors"
                     value={lectureDetails.lectureDuration}
                     onChange={(e) =>
                       setLectureDetails({
@@ -358,11 +381,13 @@ const AddCourse = () => {
                   />
                 </div>
 
-                <div className="mb-2">
-                  <p>Lecture URL</p>
+                <div className="mb-3">
+                  <p className="text-sm font-medium mb-1">Lecture URL</p>
                   <input
                     type="text"
-                    className="mt-1 block w-full border rounded py-1 px-2"
+                    className="block w-full border border-gray-200 rounded-lg py-2 px-3 
+                               bg-white text-gray-800 outline-none 
+                               focus:border-primary-500 transition-colors"
                     value={lectureDetails.lectureUrl}
                     onChange={(e) =>
                       setLectureDetails({
@@ -373,11 +398,11 @@ const AddCourse = () => {
                   />
                 </div>
 
-                <div className="flex gap-2 my-4">
-                  <p>Is Preview Free?</p>
+                <div className="flex items-center gap-3 my-4">
+                  <p className="text-sm font-medium">Is Preview Free?</p>
                   <input
                     type="checkbox"
-                    className="mt-1 scale-125"
+                    className="mt-0.5 scale-125 accent-primary-500"
                     checked={lectureDetails.isPreviewFree}
                     onChange={(e) =>
                       setLectureDetails({
@@ -391,26 +416,29 @@ const AddCourse = () => {
                 <button
                   onClick={addLecture}
                   type="button"
-                  className="w-full bg-blue-400 text-white px-4 py-2 rounded"
+                  className="w-full btn-primary py-2.5 text-sm"
                 >
-                  Add
+                  <span>Add</span>
                 </button>
 
-                <img
+                <button
                   onClick={() => setShowPopup(false)}
-                  src={assets.cross_icon}
-                  className="absolute top-4 right-4 w-4 cursor-pointer"
-                  alt=""
-                />
+                  className="absolute top-4 right-4 w-6 h-6 rounded-full bg-gray-100 
+                             flex items-center justify-center hover:bg-gray-200 transition-colors"
+                >
+                  <svg className="w-3 h-3 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
               </div>
             </div>
           )}
 
           <button
             type="submit"
-            className="bg-black text-white w-max py-2.5 px-8 rounded my-4"
+            className="btn-primary w-max py-2.5 px-8 my-4 text-sm"
           >
-            ADD
+            <span>ADD</span>
           </button>
         </form>
       </div>

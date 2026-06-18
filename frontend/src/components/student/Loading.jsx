@@ -58,17 +58,21 @@ const Loading = () => {
   }, [path]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
+    <div className="min-h-screen flex items-center justify-center bg-white">
       <div className="text-center">
-        <div
-          className="w-16 sm:w-20 aspect-square border-4 border-gray-300 
-                     border-t-4 border-t-blue-400 rounded-full animate-spin mx-auto"
-        ></div>
-        {path && <p className="mt-4 text-gray-500 text-sm">Verifying your payment...</p>}
+        <div className="relative w-16 sm:w-20 aspect-square mx-auto">
+          <div className="absolute inset-0 rounded-full border-4 border-primary-100"></div>
+          <div className="absolute inset-0 rounded-full border-4 border-transparent 
+                          border-t-primary-500 animate-spin"></div>
+        </div>
+        {path && (
+          <p className="mt-6 text-gray-400 text-sm font-medium animate-pulse">
+            Verifying your payment...
+          </p>
+        )}
       </div>
     </div>
   );
 };
 
 export default Loading;
-

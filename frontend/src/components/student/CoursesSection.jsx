@@ -4,23 +4,41 @@ import { AppContext } from '../../context/AppContext'
 import CourseCard from './CourseCard'
 
 const CoursesSection = () => {
-
-  const { allCourses} = useContext(AppContext)
+  const { allCourses } = useContext(AppContext)
 
   return (
-    <>
-    <div className='py-16 md:px-40 px-8'>
-        <h2 className='text-3xl font-medium text-gray-800'>Learn from the best</h2>
-        <p className='text-sm md:text-base text-gray-500 mt-3'>Discover our top-rated courses across various categories. From coding and design to <br /> business and wellness, our courses are crafted to deliver results.</p>
+    <section id="courses" className='w-full bg-[#071f63] rounded-t-3xl'>
+      <div className="py-12 md:py-16 px-5 sm:px-8 max-w-7xl mx-auto">
+        <div className="mb-8 md:mb-10 text-left">
+          <h2 className='text-3xl md:text-5xl font-semibold text-white tracking-normal'>
+            Featured Cohorts
+          </h2>
+        </div>
 
-        <div className='grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] px-4 md:px-0 md:my-16 my-10 gap-4'>
-          {allCourses.slice(0,4).map((course, index) => <CourseCard key={index} course={course}/>)}
+        <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6'>
+          {allCourses.slice(0, 3).map((course, index) => (
+            <div key={index} className="animate-fade-in-up opacity-0" style={{animationDelay: `${index * 0.1}s`}}>
+              <CourseCard course={course} variant="cohort" />
+            </div>
+          ))}
         </div>
         
-        <Link to={'/course-list'} onClick={() => scrollTo(0,0)} className='text-gray-500 border border-gray-500/30 px-10 py-3 rounded'>Show all courses</Link>
-
-    </div>
-    </>
+        <div className="text-center mt-10 md:mt-12">
+          <Link 
+            to={'/course-list'} 
+            onClick={() => scrollTo(0,0)} 
+            className='inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-base font-semibold 
+                       text-white border border-[#2a3f7a] bg-transparent
+                       hover:bg-white hover:text-[#0a1744] hover:border-white transition-all duration-300'
+          >
+            Explore All Courses
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </Link>
+        </div>
+      </div>
+    </section>
   )
 }
 
