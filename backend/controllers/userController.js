@@ -3,6 +3,7 @@ import Course from "../models/Course.js";
 import Purchase from "../models/Purchase.js";
 import Stripe from "stripe";
 import CourseProgress from "../models/CourseProgress.js";
+import { clerkClient } from "@clerk/express";
 
 const stripeInstance = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -11,13 +12,31 @@ const stripeInstance = new Stripe(process.env.STRIPE_SECRET_KEY);
 export const getUserData = async (req, res) => {
     try {
         const userId = req.auth.userId
-        const user = await User.findById(userId)
+        let user = await User.findById(userId)
 
+        // If user doesn't exist in DB yet (webhook may not have fired), auto-create from Clerk
         if(!user){
-            return res.json({
-                success: false,
-                message: 'User not found'
-            })
+            try {
+                const clerkUser = await clerkClient.users.getUser(userId);
+                const firstName = clerkUser.firstName || '';
+                const lastName = clerkUser.lastName || '';
+                const email = clerkUser.emailAddresses?.[0]?.emailAddress || '';
+                const fullName = (firstName + ' ' + lastName).trim() || email.split('@')[0] || 'User';
+
+                user = await User.create({
+                    _id: userId,
+                    name: fullName,
+                    email: email,
+                    imageUrl: clerkUser.imageUrl || '',
+                });
+                console.log(`✅ Auto-created user in DB: ${userId}`);
+            } catch (clerkError) {
+                console.error('Failed to auto-create user from Clerk:', clerkError.message);
+                return res.json({
+                    success: false,
+                    message: 'User not found'
+                })
+            }
         }
 
         // Auto-fix users with "null null" name

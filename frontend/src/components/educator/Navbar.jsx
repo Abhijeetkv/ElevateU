@@ -1,23 +1,30 @@
 import React from 'react'
-import {assets, dummyEducatorData } from '../../assets/assets'
-import { Link } from 'react-router-dom'
 import { UserButton, useUser } from '@clerk/clerk-react'
+import { Link } from 'react-router-dom'
+import Logo from '../common/Logo.jsx'
 
 const Navbar = () => {
-    const educatorData = dummyEducatorData;
-    const {user} = useUser()
+    const { user } = useUser()
+
   return (
-    <>
-        <div className='flex items-center bg-cyan-100/70 justify-between px-4 md:px-8 border-b border-gray-500 py-3'>
-            <Link to='/'>
-            <img src={assets.logo} alt="Logo" className='w-28 lg:w-32 rounded -2xl'  />
-            </Link>
-            <div className='flex items-center gap-5 text-gray-500 relative'>
-              <p>Hi! {user ? user.fullName : 'Developers'}</p>
-              {user ? <UserButton /> : <img className='max-w-8' src={assets.profile_img} alt="" />}
-            </div>
-        </div>
-    </>
+    <div className='sticky top-0 z-30 flex items-center justify-between px-4 sm:px-8 py-3 border-b border-gray-100 bg-white/95 backdrop-blur transition-colors'>
+      <Link to='/'><Logo size="sm" /></Link>
+      <div className='flex items-center gap-3 sm:gap-4'>
+        <p className="text-sm hidden sm:block">
+          <span className="text-gray-400">Hi,</span>{' '}
+          <span className="font-semibold text-gray-700">{user ? user.fullName : 'Developer'}</span>
+        </p>
+        {user ? (
+          <div className="ring-2 ring-primary-200 rounded-full">
+            <UserButton appearance={{ elements: { avatarBox: 'w-8 h-8' }}} />
+          </div>
+        ) : (
+          <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center">
+            <span className="text-xs font-bold text-primary-600">?</span>
+          </div>
+        )}
+      </div>
+    </div>
   )
 }
 

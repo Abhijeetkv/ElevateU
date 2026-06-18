@@ -20,7 +20,7 @@ function App() {
 
   return (
     <>
-      <div className="text-default min-h-screen bg-white">
+      <div className="text-default min-h-screen bg-white text-gray-900">
         <ToastContainer />
         {!isEducatorRoute && <Navbar />}
 

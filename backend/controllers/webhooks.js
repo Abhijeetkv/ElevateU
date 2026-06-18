@@ -28,13 +28,17 @@ export const clerkWebhooks = async (req, res) => {
         const lastName = data.last_name || '';
         const fullName = (firstName + ' ' + lastName).trim() || data.email_addresses[0].email_address.split('@')[0] || 'User';
         const userData = {
-          _id: data.id,
           name: fullName,
           email: data.email_addresses[0].email_address,
           imageUrl: data.image_url || "",
         };
-        await User.create(userData);
-        console.log(`User created: ${data.id}`);
+        // Use upsert to avoid duplicate key error if user was already auto-created
+        await User.findOneAndUpdate(
+          { _id: data.id },
+          { $set: userData },
+          { upsert: true, new: true }
+        );
+        console.log(`User created/updated: ${data.id}`);
         res.status(200).json({});
         break;
       }
